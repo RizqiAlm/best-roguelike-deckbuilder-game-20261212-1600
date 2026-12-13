@@ -1,162 +1,24 @@
-// data-cards.js — the 64-card library of HONEYVAULT.
+// data-cards.js — the 184-card library of HONEYVAULT (v2 expansion: the
+// original 64 cards plus 120 new ones grouped by archetype below).
 // Every card is data: cost, type, rarity, an art-scene key and an effect
-// bundle `fx` that combat.js interprets. `up` overrides fields for the
-// upgraded (+) version. Rules text is generated from the numbers, so the
-// printed card can never disagree with what it does. Honey cards (honey:1)
-// fill two COMB cells instead of one — the heart of the HONEY RUSH engine.
-
-const C = (id, name, cost, type, rarity, art, fx, up, extra = {}) =>
-  ({ id, name, cost, type, rarity, art, fx, up, ...extra });
-
-export const CARD_LIBRARY = [
-  // ---- starter trio -------------------------------------------------------
-  C('sting-strike', 'Sting Strike', 1, 'attack', 'starter', 'sting', { dmg: 6 }, { dmg: 9 }),
-  C('wax-guard', 'Wax Guard', 1, 'skill', 'starter', 'waxshield', { block: 5 }, { block: 8 }),
-  C('smoker-puff', 'Smoker Puff', 1, 'skill', 'starter', 'smoker', { smoke: 2, block: 4 }, { smoke: 3, block: 6 }),
-
-  // ---- common attacks -----------------------------------------------------
-  C('double-sting', 'Double Sting', 1, 'attack', 'common', 'sting2', { dmg: 4, hits: 2 }, { dmg: 5, hits: 2 }),
-  C('honey-slap', 'Honey Slap', 1, 'attack', 'common', 'drop', { dmg: 7 }, { dmg: 10 }, { honey: 1 }),
-  C('wing-slice', 'Wing Slice', 0, 'attack', 'common', 'wings', { dmg: 4 }, { dmg: 6 }),
-  C('comb-cracker', 'Comb Cracker', 2, 'attack', 'common', 'comb', { dmg: 13 }, { dmg: 17 }),
-  C('pollen-burst', 'Pollen Burst', 1, 'attack', 'common', 'flower', { dmg: 5, drowsy: 1 }, { dmg: 7, drowsy: 2 }),
-  C('guard-bee', 'Guard Bee', 1, 'attack', 'common', 'bee', { dmg: 6, block: 4 }, { dmg: 8, block: 6 }),
-  C('sticky-trap', 'Sticky Trap', 1, 'attack', 'common', 'drop', { dmg: 5, sting: 3 }, { dmg: 7, sting: 4 }, { honey: 1 }),
-  C('frame-swing', 'Frame Swing', 2, 'attack', 'common', 'frame', { dmg: 11, draw: 1 }, { dmg: 14, draw: 1 }),
-  C('drone-rush', 'Drone Rush', 2, 'attack', 'common', 'swarm', { dmg: 3, hits: 3 }, { dmg: 4, hits: 3 }),
-  C('venom-dart', 'Venom Dart', 1, 'attack', 'common', 'sting', { sting: 6 }, { sting: 9 }),
-
-  // ---- common skills ------------------------------------------------------
-  C('thick-veil', 'Thick Veil', 1, 'skill', 'common', 'veil', { block: 8 }, { block: 11 }),
-  C('honey-sip', 'Honey Sip', 1, 'skill', 'common', 'jar', { heal: 4, block: 3 }, { heal: 6, block: 5 }, { honey: 1 }),
-  C('deep-breath', 'Deep Breath', 0, 'skill', 'common', 'sun', { draw: 2 }, { draw: 3 }),
-  C('wax-wall', 'Wax Wall', 2, 'skill', 'common', 'waxshield', { block: 14 }, { block: 18 }),
-  C('calming-smoke', 'Calming Smoke', 1, 'skill', 'common', 'smoker', { drowsy: 2 }, { drowsy: 3 }),
-  C('sugar-rush', 'Sugar Rush', 0, 'skill', 'common', 'drop', { energy: 1 }, { energy: 2 }, { honey: 1, exhaust: 1 }),
-  C('propolis-seal', 'Propolis Seal', 1, 'skill', 'common', 'comb', { block: 6, comb: 1 }, { block: 9, comb: 1 }),
-  C('forage', 'Forage', 1, 'skill', 'common', 'flower', { pollen: 9, draw: 1 }, { pollen: 14, draw: 1 }),
-  C('dance-of-directions', 'Waggle Dance', 1, 'skill', 'common', 'bee', { draw: 2, comb: 1 }, { draw: 3, comb: 1 }),
-  C('brace-the-hive', 'Brace the Hive', 2, 'skill', 'common', 'hive', { block: 10, guarded: 2 }, { block: 13, guarded: 3 }),
-
-  // ---- uncommon attacks ---------------------------------------------------
-  C('royal-sting', 'Royal Sting', 2, 'attack', 'uncommon', 'crown', { dmg: 16, sting: 4 }, { dmg: 21, sting: 5 }),
-  C('swarm-cloud', 'Swarm Cloud', 2, 'attack', 'uncommon', 'swarm', { dmg: 8, aoe: 1 }, { dmg: 11, aoe: 1 }),
-  C('amber-lance', 'Amber Lance', 2, 'attack', 'uncommon', 'drop', { dmg: 12, smoke: 2 }, { dmg: 16, smoke: 2 }, { honey: 1 }),
-  C('frenzy-dive', 'Frenzy Dive', 1, 'attack', 'uncommon', 'wings', { dmg: 8, frenzy: 1 }, { dmg: 10, frenzy: 2 }),
-  C('hundred-stings', 'Hundred Stings', 3, 'attack', 'uncommon', 'swarm', { dmg: 2, hits: 6 }, { dmg: 3, hits: 6 }),
-  C('wax-breaker', 'Wax Breaker', 1, 'attack', 'uncommon', 'comb', { dmg: 9, comb: 2 }, { dmg: 12, comb: 2 }),
-  C('night-sting', 'Night Sting', 1, 'attack', 'uncommon', 'moon', { dmg: 10, drowsy: 1 }, { dmg: 14, drowsy: 1 }),
-  C('queen-s-gambit', "Queen's Gambit", 2, 'attack', 'uncommon', 'crown', { dmg: 14, selfDmg: 3 }, { dmg: 19, selfDmg: 3 }),
-  C('honey-flood', 'Honey Flood', 2, 'attack', 'uncommon', 'jar', { dmg: 9, aoe: 1, drowsy: 1 }, { dmg: 12, aoe: 1, drowsy: 2 }, { honey: 1 }),
-  C('stinger-volley', 'Stinger Volley', 2, 'attack', 'uncommon', 'sting2', { dmg: 5, hits: 3 }, { dmg: 6, hits: 3 }),
-
-  // ---- uncommon skills ----------------------------------------------------
-  C('golden-comb', 'Golden Comb', 1, 'skill', 'uncommon', 'comb', { comb: 3, block: 4 }, { comb: 3, block: 8 }, { honey: 1 }),
-  C('smoke-screen', 'Smoke Screen', 2, 'skill', 'uncommon', 'smoker', { block: 12, smoke: 2 }, { block: 16, smoke: 3 }),
-  C('royal-jelly', 'Royal Jelly', 2, 'skill', 'uncommon', 'jar', { heal: 8, draw: 1 }, { heal: 12, draw: 2 }, { honey: 1, exhaust: 1 }),
-  C('hive-mind', 'Hive Mind', 1, 'skill', 'uncommon', 'bee', { draw: 3 }, { draw: 4 }, { exhaust: 1 }),
-  C('amber-armor', 'Amber Armor', 2, 'skill', 'uncommon', 'drop', { block: 11, guarded: 3 }, { block: 15, guarded: 4 }, { honey: 1 }),
-  C('pheromone-call', 'Pheromone Call', 1, 'skill', 'uncommon', 'flower', { frenzy: 2 }, { frenzy: 3 }),
-  C('winter-stores', 'Winter Stores', 2, 'skill', 'uncommon', 'hive', { block: 9, heal: 5, pollen: 6 }, { block: 12, heal: 8, pollen: 10 }),
-  C('second-wind', 'Second Wind', 1, 'skill', 'uncommon', 'sun', { energy: 1, draw: 1 }, { energy: 2, draw: 1 }),
-  C('wax-sculptor', 'Wax Sculptor', 1, 'skill', 'uncommon', 'waxshield', { block: 7, retain: 1 }, { block: 10, retain: 1 }),
-  C('drowsy-draught', 'Drowsy Draught', 1, 'skill', 'uncommon', 'moon', { drowsy: 3, sting: 3 }, { drowsy: 4, sting: 5 }),
-
-  // ---- powers -------------------------------------------------------------
-  C('eternal-smoker', 'Eternal Smoker', 2, 'power', 'uncommon', 'smoker', { power: 'eternalSmoker' }, { cost: 1, power: 'eternalSmoker' }),
-  C('thick-wax-coat', 'Thick Wax Coat', 1, 'power', 'common', 'waxshield', { power: 'thickWax' }, { power: 'thickWaxPlus' }),
-  C('swarm-mind', 'Swarm Mind', 2, 'power', 'uncommon', 'swarm', { power: 'swarmMind' }, { cost: 1, power: 'swarmMind' }),
-  C('stinger-oil', 'Stinger Oil', 1, 'power', 'common', 'sting', { power: 'stingerOil' }, { power: 'stingerOilPlus' }),
-  C('comb-heart', 'Comb Heart', 2, 'power', 'rare', 'comb', { power: 'combHeart' }, { cost: 1, power: 'combHeart' }, { honey: 1 }),
-  C('royal-decree', 'Royal Decree', 3, 'power', 'rare', 'crown', { power: 'royalDecree' }, { cost: 2, power: 'royalDecree' }),
-
-  // ---- rare attacks -------------------------------------------------------
-  C('last-comb-fury', 'Last Comb Fury', 3, 'attack', 'rare', 'queen', { dmg: 26 }, { dmg: 34 }),
-  C('honey-tsunami', 'Honey Tsunami', 3, 'attack', 'rare', 'jar', { dmg: 18, aoe: 1 }, { dmg: 24, aoe: 1 }, { honey: 1 }),
-  C('executioner-sting', 'Executioner Sting', 2, 'attack', 'rare', 'sting', { dmg: 15, sting: 8 }, { dmg: 20, sting: 10 }),
-  C('sunset-swarm', 'Sunset Swarm', 2, 'attack', 'rare', 'sun', { dmg: 4, hits: 4, frenzy: 1 }, { dmg: 5, hits: 4, frenzy: 2 }),
-  C('amber-prison', 'Amber Prison', 2, 'attack', 'rare', 'drop', { dmg: 10, drowsy: 3, smoke: 2 }, { dmg: 14, drowsy: 3, smoke: 3 }, { honey: 1 }),
-  C('badger-bane', 'Badger Bane', 1, 'attack', 'rare', 'badger', { dmg: 12 }, { dmg: 16 }),
-  C('storm-of-wings', 'Storm of Wings', 3, 'attack', 'rare', 'storm', { dmg: 7, hits: 4, aoe: 1 }, { dmg: 9, hits: 4, aoe: 1 }),
-
-  // ---- rare skills --------------------------------------------------------
-  C('vault-sealed', 'Vault Sealed', 3, 'skill', 'rare', 'hive', { block: 24, guarded: 4 }, { block: 32, guarded: 5 }),
-  C('golden-hour', 'Golden Hour', 2, 'skill', 'rare', 'sun', { energy: 2, draw: 2, comb: 2 }, { energy: 3, draw: 2, comb: 2 }, { honey: 1, exhaust: 1 }),
-  C('queen-s-blessing', "Queen's Blessing", 2, 'skill', 'rare', 'crown', { heal: 10, frenzy: 2 }, { heal: 14, frenzy: 3 }, { exhaust: 1 }),
-  C('perfect-comb', 'Perfect Comb', 1, 'skill', 'rare', 'comb', { comb: 6 }, { comb: 6, draw: 1 }, { honey: 1 }),
-  C('midnight-apiary', 'Midnight Apiary', 2, 'skill', 'rare', 'moon', { block: 12, draw: 2, sting: 4 }, { block: 16, draw: 3, sting: 6 }),
-  C('sacrifice-of-drones', 'Sacrifice of Drones', 0, 'skill', 'rare', 'bee', { selfDmg: 5, energy: 2, draw: 2 }, { selfDmg: 5, energy: 3, draw: 2 }, { exhaust: 1 }),
-  C('nectar-reserve', 'Nectar Reserve', 1, 'skill', 'rare', 'jar', { heal: 6, pollen: 15 }, { heal: 9, pollen: 22 }, { honey: 1 }),
-  C('unbreakable-veil', 'Unbreakable Veil', 2, 'skill', 'rare', 'veil', { block: 16, drowsy: 2 }, { block: 22, drowsy: 3 }),
-];
-
-export const CARD_BY_ID = Object.fromEntries(CARD_LIBRARY.map((c) => [c.id, c]));
-
-// A fresh copy of a card for a deck, optionally upgraded.
-export function makeCard(id, upgraded = false) {
-  const base = CARD_BY_ID[id];
-  const fx = { ...base.fx, ...(upgraded ? base.up : {}) };
-  const cost = upgraded && base.up.cost !== undefined ? base.up.cost : base.cost;
-  return { ...base, fx, cost, upgraded, uid: Math.random().toString(36).slice(2, 9) };
-}
-
-// The keeper's starting deck: 5 strikes, 4 guards, 1 smoker puff.
-export function starterDeck() {
-  return [
-    ...Array(5).fill('sting-strike'),
-    ...Array(4).fill('wax-guard'),
-    'smoker-puff',
-  ].map((id) => makeCard(id));
-}
-
-// Cards that can appear as rewards and in the shop, by rarity weight.
-export function rewardPool(rng, count, act) {
-  const pool = CARD_LIBRARY.filter((c) => c.rarity !== 'starter');
-  const out = [];
-  const seen = new Set();
-  while (out.length < count) {
-    const roll = rng.next();
-    const rarity = roll < 0.55 ? 'common' : roll < 0.55 + 0.32 + act * 0.02 ? 'uncommon' : 'rare';
-    const candidates = pool.filter((c) => c.rarity === rarity && !seen.has(c.id));
-    if (!candidates.length) continue;
-    const card = rng.pick(candidates);
-    seen.add(card.id);
-    out.push(makeCard(card.id));
-  }
-  return out;
-}
-
-// Human rules text generated from the effect bundle — always truthful.
-export function cardText(card) {
-  const fx = card.fx;
-  const parts = [];
-  if (fx.dmg) parts.push(`Deal ${fx.dmg}${fx.hits ? ` × ${fx.hits}` : ''} damage${fx.aoe ? ' to ALL foes' : ''}.`);
-  if (fx.sting) parts.push(`Apply ${fx.sting} Sting.`);
-  if (fx.smoke) parts.push(`Apply ${fx.smoke} Smoke.`);
-  if (fx.drowsy) parts.push(`Apply ${fx.drowsy} Drowsy.`);
-  if (fx.block) parts.push(`Gain ${fx.block} Wax.`);
-  if (fx.guarded) parts.push(`Gain ${fx.guarded} Guarded.`);
-  if (fx.frenzy) parts.push(`Gain ${fx.frenzy} Frenzy.`);
-  if (fx.draw) parts.push(`Draw ${fx.draw}.`);
-  if (fx.energy) parts.push(`Gain ${fx.energy} Energy.`);
-  if (fx.comb) parts.push(`Fill ${fx.comb} COMB.`);
-  if (fx.heal) parts.push(`Heal ${fx.heal} HP.`);
-  if (fx.pollen) parts.push(`Gain ${fx.pollen} Pollen.`);
-  if (fx.selfDmg) parts.push(`Lose ${fx.selfDmg} HP.`);
-  if (fx.power) parts.push(POWER_TEXT[fx.power]);
-  if (card.honey) parts.push('Honey: +2 COMB.');
-  if (fx.retain) parts.push('Retain.');
-  if (card.exhaust) parts.push('Exhaust.');
-  return parts.join(' ');
-}
-
-export const POWER_TEXT = {
-  eternalSmoker: 'At turn start, apply 1 Smoke to ALL foes.',
-  thickWax: 'At turn start, gain 3 Wax.',
-  thickWaxPlus: 'At turn start, gain 5 Wax.',
-  swarmMind: 'Draw 1 extra card each turn.',
-  stingerOil: 'Your attacks deal +2 damage.',
-  stingerOilPlus: 'Your attacks deal +3 damage.',
-  combHeart: 'At turn start, fill 1 COMB.',
-  royalDecree: 'Gain 1 Energy each turn. Honey cards fill +1 COMB.',
-};
+const C=(id,name,cost,type,rarity,art,fx,up,extra={})=>({id,name,cost,type,rarity,art,fx,up,...extra});export const CARD_LIBRARY=[
+C('sting-strike','Sting Strike',1,'attack','starter','sting',{dmg:6},{dmg:9}),C('wax-guard','Wax Guard',1,'skill','starter','waxshield',{block:5},{block:8}),C('smoker-puff','Smoker Puff',1,'skill','starter','smoker',{smoke:2,block:4},{smoke:3,block:6}),
+C('double-sting','Double Sting',1,'attack','common','sting2',{dmg:4,hits:2},{dmg:5,hits:2}),C('honey-slap','Honey Slap',1,'attack','common','drop',{dmg:7},{dmg:10},{honey:1}),C('wing-slice','Wing Slice',0,'attack','common','wings',{dmg:4},{dmg:6}),C('comb-cracker','Comb Cracker',2,'attack','common','comb',{dmg:13},{dmg:17}),C('pollen-burst','Pollen Burst',1,'attack','common','flower',{dmg:5,drowsy:1},{dmg:7,drowsy:2}),C('guard-bee','Guard Bee',1,'attack','common','bee',{dmg:6,block:4},{dmg:8,block:6}),C('sticky-trap','Sticky Trap',1,'attack','common','drop',{dmg:5,sting:3},{dmg:7,sting:4},{honey:1}),C('frame-swing','Frame Swing',2,'attack','common','frame',{dmg:11,draw:1},{dmg:14,draw:1}),C('drone-rush','Drone Rush',2,'attack','common','swarm',{dmg:3,hits:3},{dmg:4,hits:3}),C('venom-dart','Venom Dart',1,'attack','common','sting',{sting:6},{sting:9}),
+C('thick-veil','Thick Veil',1,'skill','common','veil',{block:8},{block:11}),C('honey-sip','Honey Sip',1,'skill','common','jar',{heal:4,block:3},{heal:6,block:5},{honey:1}),C('deep-breath','Deep Breath',0,'skill','common','sun',{draw:2},{draw:3}),C('wax-wall','Wax Wall',2,'skill','common','waxshield',{block:14},{block:18}),C('calming-smoke','Calming Smoke',1,'skill','common','smoker',{drowsy:2},{drowsy:3}),C('sugar-rush','Sugar Rush',0,'skill','common','drop',{energy:1},{energy:2},{honey:1,exhaust:1}),C('propolis-seal','Propolis Seal',1,'skill','common','comb',{block:6,comb:1},{block:9,comb:1}),C('forage','Forage',1,'skill','common','flower',{pollen:9,draw:1},{pollen:14,draw:1}),C('dance-of-directions','Waggle Dance',1,'skill','common','bee',{draw:2,comb:1},{draw:3,comb:1}),C('brace-the-hive','Brace the Hive',2,'skill','common','hive',{block:10,guarded:2},{block:13,guarded:3}),
+C('royal-sting','Royal Sting',2,'attack','uncommon','crown',{dmg:16,sting:4},{dmg:21,sting:5}),C('swarm-cloud','Swarm Cloud',2,'attack','uncommon','swarm',{dmg:8,aoe:1},{dmg:11,aoe:1}),C('amber-lance','Amber Lance',2,'attack','uncommon','drop',{dmg:12,smoke:2},{dmg:16,smoke:2},{honey:1}),C('frenzy-dive','Frenzy Dive',1,'attack','uncommon','wings',{dmg:8,frenzy:1},{dmg:10,frenzy:2}),C('hundred-stings','Hundred Stings',3,'attack','uncommon','swarm',{dmg:2,hits:6},{dmg:3,hits:6}),C('wax-breaker','Wax Breaker',1,'attack','uncommon','comb',{dmg:9,comb:2},{dmg:12,comb:2}),C('night-sting','Night Sting',1,'attack','uncommon','moon',{dmg:10,drowsy:1},{dmg:14,drowsy:1}),C('queen-s-gambit',"Queen's Gambit",2,'attack','uncommon','crown',{dmg:14,selfDmg:3},{dmg:19,selfDmg:3}),C('honey-flood','Honey Flood',2,'attack','uncommon','jar',{dmg:9,aoe:1,drowsy:1},{dmg:12,aoe:1,drowsy:2},{honey:1}),C('stinger-volley','Stinger Volley',2,'attack','uncommon','sting2',{dmg:5,hits:3},{dmg:6,hits:3}),
+C('golden-comb','Golden Comb',1,'skill','uncommon','comb',{comb:3,block:4},{comb:3,block:8},{honey:1}),C('smoke-screen','Smoke Screen',2,'skill','uncommon','smoker',{block:12,smoke:2},{block:16,smoke:3}),C('royal-jelly','Royal Jelly',2,'skill','uncommon','jar',{heal:8,draw:1},{heal:12,draw:2},{honey:1,exhaust:1}),C('hive-mind','Hive Mind',1,'skill','uncommon','bee',{draw:3},{draw:4},{exhaust:1}),C('amber-armor','Amber Armor',2,'skill','uncommon','drop',{block:11,guarded:3},{block:15,guarded:4},{honey:1}),C('pheromone-call','Pheromone Call',1,'skill','uncommon','flower',{frenzy:2},{frenzy:3}),C('winter-stores','Winter Stores',2,'skill','uncommon','hive',{block:9,heal:5,pollen:6},{block:12,heal:8,pollen:10}),C('second-wind','Second Wind',1,'skill','uncommon','sun',{energy:1,draw:1},{energy:2,draw:1}),C('wax-sculptor','Wax Sculptor',1,'skill','uncommon','waxshield',{block:7,retain:1},{block:10,retain:1}),C('drowsy-draught','Drowsy Draught',1,'skill','uncommon','moon',{drowsy:3,sting:3},{drowsy:4,sting:5}),
+C('eternal-smoker','Eternal Smoker',2,'power','uncommon','smoker',{power:'eternalSmoker'},{cost:1,power:'eternalSmoker'}),C('thick-wax-coat','Thick Wax Coat',1,'power','common','waxshield',{power:'thickWax'},{power:'thickWaxPlus'}),C('swarm-mind','Swarm Mind',2,'power','uncommon','swarm',{power:'swarmMind'},{cost:1,power:'swarmMind'}),C('stinger-oil','Stinger Oil',1,'power','common','sting',{power:'stingerOil'},{power:'stingerOilPlus'}),C('comb-heart','Comb Heart',2,'power','rare','comb',{power:'combHeart'},{cost:1,power:'combHeart'},{honey:1}),C('royal-decree','Royal Decree',3,'power','rare','crown',{power:'royalDecree'},{cost:2,power:'royalDecree'}),
+C('last-comb-fury','Last Comb Fury',3,'attack','rare','queen',{dmg:26},{dmg:34}),C('honey-tsunami','Honey Tsunami',3,'attack','rare','jar',{dmg:18,aoe:1},{dmg:24,aoe:1},{honey:1}),C('executioner-sting','Executioner Sting',2,'attack','rare','sting',{dmg:15,sting:8},{dmg:20,sting:10}),C('sunset-swarm','Sunset Swarm',2,'attack','rare','sun',{dmg:4,hits:4,frenzy:1},{dmg:5,hits:4,frenzy:2}),C('amber-prison','Amber Prison',2,'attack','rare','drop',{dmg:10,drowsy:3,smoke:2},{dmg:14,drowsy:3,smoke:3},{honey:1}),C('badger-bane','Badger Bane',1,'attack','rare','badger',{dmg:12},{dmg:16}),C('storm-of-wings','Storm of Wings',3,'attack','rare','storm',{dmg:7,hits:4,aoe:1},{dmg:9,hits:4,aoe:1}),
+C('vault-sealed','Vault Sealed',3,'skill','rare','hive',{block:24,guarded:4},{block:32,guarded:5}),C('golden-hour','Golden Hour',2,'skill','rare','sun',{energy:2,draw:2,comb:2},{energy:3,draw:2,comb:2},{honey:1,exhaust:1}),C('queen-s-blessing',"Queen's Blessing",2,'skill','rare','crown',{heal:10,frenzy:2},{heal:14,frenzy:3},{exhaust:1}),C('perfect-comb','Perfect Comb',1,'skill','rare','comb',{comb:6},{comb:6,draw:1},{honey:1}),C('midnight-apiary','Midnight Apiary',2,'skill','rare','moon',{block:12,draw:2,sting:4},{block:16,draw:3,sting:6}),C('sacrifice-of-drones','Sacrifice of Drones',0,'skill','rare','bee',{selfDmg:5,energy:2,draw:2},{selfDmg:5,energy:3,draw:2},{exhaust:1}),C('nectar-reserve','Nectar Reserve',1,'skill','rare','jar',{heal:6,pollen:15},{heal:9,pollen:22},{honey:1}),C('unbreakable-veil','Unbreakable Veil',2,'skill','rare','veil',{block:16,drowsy:2},{block:22,drowsy:3}),
+C('needle-prick','Needle Prick',0,'attack','common','sting',{dmg:3,sting:2},{dmg:4,sting:3}),C('barbed-sting','Barbed Sting',1,'attack','common','sting',{dmg:5,sting:3},{dmg:7,sting:4}),C('venom-splash','Venom Splash',1,'attack','common','drop',{dmg:4,aoe:1,sting:1},{dmg:6,aoe:1,sting:2}),C('wasp-jab','Wasp Jab',1,'attack','common','sting2',{dmg:2,hits:2,sting:3},{dmg:3,hits:2,sting:3}),C('toxin-tip','Toxin Tip',2,'attack','common','sting',{dmg:10,sting:5},{dmg:13,sting:6}),C('hornet-lunge','Hornet Lunge',2,'attack','common','wings',{dmg:11,vuln:1},{dmg:14,vuln:1}),C('envenom','Envenom',1,'skill','common','sting',{sting:5,vuln:1},{sting:8,vuln:1}),C('piercing-venom','Piercing Venom',1,'attack','uncommon','sting',{dmg:7,sting:4,vuln:1},{dmg:9,sting:5,vuln:1}),C('twin-toxins','Twin Toxins',2,'attack','uncommon','sting2',{dmg:6,hits:2,sting:3},{dmg:7,hits:2,sting:4}),C('venom-harvest','Venom Harvest',1,'attack','uncommon','jar',{dmg:6,sting:3,draw:1},{dmg:8,sting:4,draw:1},{honey:1}),C('hornet-matriarch','Hornet Matriarch',2,'attack','uncommon','sting',{dmg:13,sting:6,selfDmg:2},{dmg:17,sting:7,selfDmg:2}),C('concentrate-venom','Concentrate Venom',1,'skill','uncommon','drop',{sting:6,draw:1},{sting:9,draw:1},{exhaust:1}),C('venom-glands','Venom Glands',1,'power','uncommon','sting',{power:'venomGlands'},{power:'venomGlandsPlus'}),C('final-sting','Final Sting',2,'attack','rare','sting',{dmg:14,sting:10,vuln:2},{dmg:18,sting:12,vuln:2}),C('venom-deluge','Venom Deluge',3,'attack','rare','storm',{dmg:10,aoe:1,sting:6},{dmg:13,aoe:1,sting:8}),C('venom-rain','Venom Rain',2,'power','rare','storm',{power:'venomRain'},{cost:1,power:'venomRain'}),
+C('ash-puff','Ash Puff',0,'skill','common','smoker',{smoke:1,block:3},{smoke:2,block:4}),C('coughing-fit','Coughing Fit',1,'attack','common','smoker',{dmg:5,weak:1},{dmg:6,weak:2}),C('veil-of-ash','Veil of Ash',1,'skill','common','veil',{block:6,weak:1},{block:9,weak:1}),C('smoke-bomblet','Smoke Bomblet',1,'attack','common','smoker',{dmg:4,aoe:1,smoke:2},{dmg:6,aoe:1,smoke:3}),C('lullaby-smoke','Lullaby Smoke',1,'skill','common','moon',{drowsy:2,block:4},{drowsy:3,block:6}),C('beekeeper-breath',"Beekeeper's Breath",1,'skill','common','veil',{block:4,smoke:1,draw:1},{block:6,smoke:1,draw:1}),C('choking-haze','Choking Haze',2,'skill','uncommon','smoker',{block:6,smoke:2,weak:2},{block:9,smoke:2,weak:3}),C('smoke-and-mirrors','Smoke and Mirrors',1,'skill','uncommon','veil',{block:8,draw:1},{block:10,draw:1}),C('drowsy-volley','Drowsy Volley',2,'attack','uncommon','sting2',{dmg:5,hits:2,drowsy:1},{dmg:6,hits:2,drowsy:2}),C('thick-haze','Thick Haze',1,'skill','uncommon','smoker',{smoke:3,weak:1},{smoke:4,weak:2}),C('smoke-veil','Smoke Veil',2,'power','uncommon','veil',{power:'smokeVeil'},{cost:1,power:'smokeVeil'}),C('blackout-hive','Blackout Hive',2,'skill','rare','smoker',{block:14,smoke:2,weak:2},{block:18,smoke:2,weak:3}),C('nightmare-sting','Nightmare Sting',2,'attack','rare','moon',{dmg:13,drowsy:2,weak:1},{dmg:17,drowsy:3,weak:1}),C('drowsy-haze','Drowsy Haze',2,'power','rare','moon',{power:'drowsyHaze'},{cost:1,power:'drowsyHaze'}),
+C('cell-builder','Cell Builder',1,'skill','common','comb',{comb:2,block:3},{comb:3,block:3}),C('honey-drip','Honey Drip',0,'skill','common','drop',{comb:1},{comb:2},{exhaust:1}),C('comb-slam','Comb Slam',1,'attack','common','comb',{dmg:6,comb:1},{dmg:8,comb:2}),C('wax-architect','Wax Architect',1,'skill','common','frame',{block:5,comb:1,retain:1},{block:8,comb:1,retain:1}),C('nectar-tap','Nectar Tap',1,'attack','common','flower',{dmg:5,comb:1,pollen:4},{dmg:7,comb:1,pollen:7}),C('comb-surge','Comb Surge',1,'skill','uncommon','comb',{comb:3,draw:1},{comb:4,draw:1},{exhaust:1}),C('frame-by-frame','Frame by Frame',2,'skill','uncommon','frame',{block:10,comb:2},{block:14,comb:3}),C('honey-circuit','Honey Circuit',2,'power','uncommon','comb',{power:'honeyCircuit'},{cost:1,power:'honeyCircuit'}),C('golden-flow','Golden Flow',2,'attack','uncommon','drop',{dmg:11,comb:2},{dmg:14,comb:3},{honey:1}),C('cell-warden','Cell Warden',1,'skill','uncommon','hive',{block:7,guarded:2,comb:1},{block:10,guarded:3,comb:1}),C('comb-meditation','Comb Meditation',0,'skill','uncommon','sun',{comb:2,draw:1},{comb:3,draw:1},{exhaust:1}),C('twin-comb','Twin Comb',3,'power','rare','comb',{power:'twinComb'},{cost:2,power:'twinComb'},{honey:1}),C('comb-cathedral','Comb Cathedral',2,'skill','rare','hive',{block:16,comb:3,guarded:2},{block:21,comb:4,guarded:2}),C('honey-avalanche','Honey Avalanche',3,'attack','rare','jar',{dmg:14,aoe:1,comb:2},{dmg:18,aoe:1,comb:3},{honey:1}),
+C('scout-dart','Scout Dart',0,'attack','common','bee',{dmg:3},{dmg:5}),C('twin-drones','Twin Drones',1,'attack','common','bee',{dmg:3,hits:2,pollen:3},{dmg:4,hits:2,pollen:5}),C('swarm-bite','Swarm Bite',1,'attack','common','swarm',{dmg:7,block:2},{dmg:9,block:3}),C('wingbeat','Wingbeat',1,'skill','common','wings',{block:3,frenzy:1,draw:1},{block:4,frenzy:1,draw:2}),C('drone-wave','Drone Wave',2,'attack','common','swarm',{dmg:3,hits:4},{dmg:4,hits:4}),C('angry-cloud','Angry Cloud',1,'attack','common','swarm',{dmg:5,aoe:1},{dmg:7,aoe:1}),C('drone-captain','Drone Captain',2,'power','uncommon','bee',{power:'droneCaptain'},{cost:1,power:'droneCaptain'}),C('stinger-stormlet','Stinger Stormlet',2,'attack','uncommon','storm',{dmg:3,hits:4},{dmg:4,hits:4}),C('swarm-tactics','Swarm Tactics',1,'skill','uncommon','bee',{frenzy:1,draw:2},{frenzy:2,draw:2}),C('hornet-squadron','Hornet Squadron',2,'attack','uncommon','wings',{dmg:9,frenzy:2},{dmg:12,frenzy:2}),C('thousand-wings','Thousand Wings',3,'attack','uncommon','swarm',{dmg:2,hits:5,aoe:1},{dmg:3,hits:5,aoe:1}),C('queen-s-armada',"Queen's Armada",3,'attack','rare','queen',{dmg:5,hits:5,frenzy:1},{dmg:6,hits:5,frenzy:2}),C('living-storm','Living Storm',3,'attack','rare','storm',{dmg:12,aoe:1,frenzy:2},{dmg:16,aoe:1,frenzy:3}),C('storm-call','Storm Call',2,'power','rare','storm',{power:'stormCall'},{cost:1,power:'stormCall'}),
+C('thorn-veil','Thorn Veil',1,'power','common','veil',{power:'thornVeil'},{power:'thornVeilPlus'}),C('bramble-wax','Bramble Wax',1,'skill','common','waxshield',{block:6,thorns:2},{block:8,thorns:3}),C('wax-spikes','Wax Spikes',1,'attack','common','comb',{dmg:6,thorns:2},{dmg:8,thorns:3}),C('layered-comb','Layered Comb',2,'skill','common','comb',{block:12,retain:1},{block:16,retain:1}),C('sentry-post','Sentry Post',1,'skill','common','frame',{block:7,guarded:1},{block:10,guarded:2}),C('wax-bastion','Wax Bastion',2,'skill','uncommon','hive',{block:13,thorns:3},{block:17,thorns:4}),C('amber-bulwark','Amber Bulwark',2,'skill','uncommon','drop',{block:11,thorns:3},{block:15,thorns:4},{honey:1}),C('counter-sting','Counter Sting',1,'attack','uncommon','sting',{dmg:7,thorns:3},{dmg:10,thorns:4}),C('fortify-the-frames','Fortify the Frames',1,'skill','uncommon','frame',{block:7,guarded:2},{block:10,guarded:3}),C('wax-renewal','Wax Renewal',1,'skill','uncommon','waxshield',{block:6,regen:2},{block:9,regen:3}),C('wax-fortress','Wax Fortress',3,'power','rare','hive',{power:'waxFortress'},{cost:2,power:'waxFortress'}),C('impenetrable-comb','Impenetrable Comb',2,'skill','rare','comb',{block:18,guarded:2,thorns:4},{block:24,guarded:3,thorns:5}),C('badger-proof-wall','Badger-Proof Wall',2,'skill','rare','badger',{block:16,weak:1,thorns:3},{block:21,weak:2,thorns:4}),C('retaliation-swarm','Retaliation Swarm',2,'attack','rare','swarm',{dmg:10,thorns:5},{dmg:14,thorns:7}),
+C('honey-bandage','Honey Bandage',1,'skill','common','jar',{heal:5},{heal:8},{honey:1}),C('nectar-snack','Nectar Snack',0,'skill','common','flower',{heal:3,pollen:4},{heal:5,pollen:6},{exhaust:1}),C('sweet-revenge','Sweet Revenge',1,'attack','common','drop',{dmg:6,heal:2},{dmg:8,heal:3},{honey:1}),C('pollen-cakes','Pollen Cakes',1,'skill','common','flower',{pollen:12,block:4},{pollen:17,block:6}),C('soothing-honey','Soothing Honey',1,'skill','common','jar',{regen:2,block:4},{regen:3,block:6},{honey:1}),C('golden-regen','Golden Regen',1,'power','uncommon','jar',{power:'goldenRegen'},{power:'goldenRegenPlus'},{honey:1}),C('honey-bath','Honey Bath',2,'skill','uncommon','jar',{heal:9,regen:2},{heal:13,regen:3},{honey:1,exhaust:1}),C('nectar-blade','Nectar Blade',1,'attack','uncommon','drop',{dmg:8,heal:3},{dmg:11,heal:4},{honey:1}),C('royal-feast','Royal Feast',2,'skill','uncommon','crown',{heal:6,draw:2},{heal:9,draw:2},{honey:1,exhaust:1}),C('pollen-hoard','Pollen Hoard',1,'skill','uncommon','flower',{pollen:16,draw:1},{pollen:24,draw:1}),C('honey-blood','Honey Blood',2,'power','rare','drop',{power:'honeyBlood'},{cost:1,power:'honeyBlood'},{honey:1}),C('ambrosia','Ambrosia',2,'skill','rare','jar',{heal:14,regen:3},{heal:19,regen:4},{honey:1,exhaust:1}),C('fountain-of-honey','Fountain of Honey',3,'skill','rare','jar',{heal:12,block:12,comb:2},{heal:16,block:16,comb:3},{honey:1,exhaust:1}),C('honeyed-wrath','Honeyed Wrath',2,'attack','rare','crown',{dmg:13,heal:5},{dmg:17,heal:7},{honey:1}),
+C('prickly-venom','Prickly Venom',1,'attack','common','sting',{dmg:4,sting:4},{dmg:6,sting:5}),C('hornet-jab','Hornet Jab',0,'attack','common','sting',{dmg:2,sting:3},{dmg:3,sting:4}),C('venom-coat','Venom Coat',1,'skill','common','drop',{sting:4,block:4},{sting:6,block:6}),C('acid-sting','Acid Sting',1,'attack','uncommon','sting',{dmg:8,sting:2,vuln:1},{dmg:11,sting:3,vuln:1}),C('double-toxin','Double Toxin',2,'attack','uncommon','sting2',{dmg:5,hits:2,vuln:1},{dmg:7,hits:2,vuln:1}),C('matriarchs-wrath',"Matriarch's Wrath",3,'attack','rare','queen',{dmg:18,sting:8,vuln:1},{dmg:23,sting:10,vuln:1}),
+C('smoke-ring','Smoke Ring',1,'skill','common','smoker',{block:5,smoke:2},{block:8,smoke:3}),C('ash-dart','Ash Dart',1,'attack','common','smoker',{dmg:6,smoke:1},{dmg:9,smoke:2}),C('fog-of-war','Fog of War',2,'skill','uncommon','veil',{block:8,smoke:1,weak:2},{block:11,smoke:1,weak:3}),C('sleepy-swarm','Sleepy Swarm',2,'attack','uncommon','swarm',{dmg:8,aoe:1,drowsy:1},{dmg:11,aoe:1,drowsy:1}),C('choking-veil','Choking Veil',1,'skill','uncommon','veil',{block:5,weak:2},{block:7,weak:3}),C('ash-veil','Ash Veil',2,'power','rare','veil',{power:'ashVeil'},{cost:1,power:'ashVeil'}),
+C('comb-chip','Comb Chip',1,'attack','common','comb',{dmg:5,comb:2},{dmg:7,comb:2}),C('wax-cells','Wax Cells',1,'skill','common','comb',{block:5,comb:1,pollen:4},{block:8,comb:1,pollen:6}),C('comb-rush','Comb Rush',1,'skill','uncommon','comb',{comb:2,energy:1},{comb:3,energy:1},{exhaust:1}),C('honey-lance','Honey Lance',2,'attack','uncommon','drop',{dmg:11,vuln:1,comb:1},{dmg:15,vuln:1,comb:1},{honey:1}),C('rush-echo','Rush Echo',2,'power','rare','comb',{power:'rushEcho'},{cost:1,power:'rushEcho'},{honey:1}),C('perfect-cells','Perfect Cells',1,'skill','rare','comb',{comb:4,draw:1},{comb:5,draw:1},{honey:1}),
+C('drone-dart','Drone Dart',1,'attack','common','bee',{dmg:4,frenzy:1},{dmg:6,frenzy:1}),C('bee-cloud','Bee Cloud',2,'attack','common','swarm',{dmg:6,aoe:1,block:4},{dmg:8,aoe:1,block:6}),C('gather-swarm','Gather the Swarm',1,'skill','common','bee',{draw:2,pollen:6},{draw:2,pollen:10}),C('stinger-rain','Stinger Rain',2,'attack','uncommon','sting2',{dmg:4,hits:3,sting:1},{dmg:5,hits:3,sting:2}),C('frenzy-cloud','Frenzy Cloud',2,'attack','uncommon','swarm',{dmg:7,aoe:1,frenzy:1},{dmg:10,aoe:1,frenzy:2}),C('armada-charge','Armada Charge',3,'attack','rare','swarm',{dmg:5,hits:4,block:10},{dmg:7,hits:4,block:12}),
+C('wax-plating','Wax Plating',1,'skill','common','waxshield',{block:8,thorns:1},{block:11,thorns:2}),C('thorn-dart','Thorn Dart',1,'attack','common','sting',{dmg:5,thorns:3},{dmg:7,thorns:4}),C('propolis-aura','Propolis Aura',1,'power','uncommon','comb',{power:'propolisAura'},{power:'propolisAuraPlus'}),C('citadel-comb','Citadel Comb',3,'skill','rare','hive',{block:26,thorns:4},{block:34,thorns:5}),C('thorn-crown','Thorn Crown',2,'skill','rare','crown',{block:14,guarded:2,thorns:6},{block:19,guarded:2,thorns:8}),
+C('honey-glaze','Honey Glaze',1,'attack','common','drop',{dmg:7,pollen:5},{dmg:10,pollen:8},{honey:1}),C('sweet-dreams','Sweet Dreams',1,'skill','common','moon',{heal:4,drowsy:1},{heal:6,drowsy:2},{honey:1}),C('nectar-surge','Nectar Surge',1,'skill','uncommon','flower',{energy:1,heal:4},{energy:1,heal:7},{honey:1,exhaust:1}),C('golden-blade','Golden Blade',2,'attack','uncommon','drop',{dmg:11,heal:4},{dmg:15,heal:5},{honey:1}),C('nectar-heart','Nectar Heart',2,'power','rare','flower',{power:'nectarHeart'},{cost:1,power:'nectarHeart'},{honey:1}),];export const CARD_BY_ID=Object.fromEntries(CARD_LIBRARY.map((c)=>[c.id,c]));export function makeCard(id,upgraded=false){const base=CARD_BY_ID[id];const fx={...base.fx,...(upgraded?base.up:{})};const cost=upgraded&&base.up.cost!==undefined?base.up.cost:base.cost;return {...base,fx,cost,upgraded,uid:Math.random().toString(36).slice(2,9)};}export function starterDeck(){return [...Array(5).fill('sting-strike'),...Array(4).fill('wax-guard'),'smoker-puff',].map((id)=>makeCard(id));}export function rewardPool(rng,count,act){const pool=CARD_LIBRARY.filter((c)=>c.rarity!=='starter');const out=[];const seen=new Set();while(out.length<count){const roll=rng.next();const rarity=roll<0.55?'common':roll<0.55+0.32+act*0.02?'uncommon':'rare';const candidates=pool.filter((c)=>c.rarity===rarity&&!seen.has(c.id));if(!candidates.length)continue;const card=rng.pick(candidates);seen.add(card.id);out.push(makeCard(card.id));}return out;}export function cardText(card){const fx=card.fx;const parts=[];if(fx.dmg)parts.push(`Deal ${fx.dmg}${fx.hits ? ` × ${fx.hits}` : ''} damage${fx.aoe ? ' to ALL foes' : ''}.`);if(fx.sting)parts.push(`Apply ${fx.sting} Sting.`);if(fx.smoke)parts.push(`Apply ${fx.smoke} Smoke.`);if(fx.drowsy)parts.push(`Apply ${fx.drowsy} Drowsy.`);if(fx.vuln)parts.push(`Apply ${fx.vuln} Vulnerable (foes take +50% damage).`);if(fx.weak)parts.push(`Apply ${fx.weak} Weak (foes deal -25% damage).`);if(fx.block)parts.push(`Gain ${fx.block} Wax.`);if(fx.thorns)parts.push(`Gain ${fx.thorns} Thorns (attackers take damage).`);if(fx.regen)parts.push(`Gain ${fx.regen} Regen (heal each turn).`);if(fx.guarded)parts.push(`Gain ${fx.guarded} Guarded.`);if(fx.frenzy)parts.push(`Gain ${fx.frenzy} Frenzy.`);if(fx.draw)parts.push(`Draw ${fx.draw}.`);if(fx.energy)parts.push(`Gain ${fx.energy} Energy.`);if(fx.comb)parts.push(`Fill ${fx.comb} COMB.`);if(fx.heal)parts.push(`Heal ${fx.heal} HP.`);if(fx.pollen)parts.push(`Gain ${fx.pollen} Pollen.`);if(fx.selfDmg)parts.push(`Lose ${fx.selfDmg} HP.`);if(fx.power)parts.push(POWER_TEXT[fx.power]);if(card.honey)parts.push('Honey: +2 COMB.');if(fx.retain)parts.push('Retain.');if(card.exhaust)parts.push('Exhaust.');return parts.join(' ');}export const POWER_TEXT={eternalSmoker:'At turn start, apply 1 Smoke to ALL foes.',thickWax:'At turn start, gain 3 Wax.',thickWaxPlus:'At turn start, gain 5 Wax.',swarmMind:'Draw 1 extra card each turn.',stingerOil:'Your attacks deal +2 damage.',stingerOilPlus:'Your attacks deal +3 damage.',combHeart:'At turn start, fill 1 COMB.',royalDecree:'Gain 1 Energy each turn. Honey cards fill +1 COMB.',venomGlands:'Whenever you apply Sting, apply 2 extra Sting.',venomGlandsPlus:'Whenever you apply Sting, apply 3 extra Sting.',venomRain:'At turn start, apply 2 Sting to ALL foes.',smokeVeil:'At turn start, apply 1 Weak to ALL foes.',drowsyHaze:'At turn start, apply 1 Drowsy to ALL foes.',ashVeil:'At turn start, apply 1 Smoke to ALL foes and gain 4 Wax.',honeyCircuit:'Whenever you play a Honey card, draw 1 card.',twinComb:'At turn start, fill 2 COMB.',rushEcho:'Whenever HONEY RUSH triggers, draw 2 cards.',droneCaptain:'Your multi-hit attacks deal +1 damage per hit.',stormCall:'At turn start, deal 4 damage to ALL foes.',thornVeil:'At turn start, gain 3 Thorns.',thornVeilPlus:'At turn start, gain 5 Thorns.',propolisAura:'At turn start, gain 2 Guarded.',propolisAuraPlus:'At turn start, gain 3 Guarded.',waxFortress:'Your Wax does not expire at turn start.',goldenRegen:'At turn start, heal 2 HP.',goldenRegenPlus:'At turn start, heal 3 HP.',honeyBlood:'Healing you receive is increased by 2.',nectarHeart:'At turn start, heal 1 HP and gain 5 Pollen.',};

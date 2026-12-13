@@ -19,15 +19,22 @@ rush — cheap honey cards, comb-fillers, and one enormous sting.
 
 ## Content
 
-- **64 cards** (every one with an upgraded + version), attacks / skills /
-  powers, honey cards, exhaust and retain
-- **24 relics** with real hooks, **6 tonics** on your belt
-- **18 foes + 3 bosses** (Bramble the Honey Badger, Captain Vespa, and
-  Queen Vespula — who rises again for a second phase)
+- **184 cards** (every one with an upgraded + version) across six
+  archetypes — sting/venom, smoke control, COMB engine, swarm multi-hit,
+  wax fortress, honey sustain — attacks / skills / 22 powers, honey
+  cards, exhaust and retain
+- **66 relics** with real hooks (combat-start, turn-start, card-played,
+  HONEY RUSH, kill, rest/shop, survival), **18 tonics** on your belt
+- **45 foes + 9 bosses** (three bosses per act, rolled per run: Bramble
+  the Honey Badger, Thistle the Orchard Crow, General Huskwall, Captain
+  Vespa, Mother Mycelia, Sister Vesper, Queen Vespula — who rises again
+  for a second phase — the Gilded Usurper, and Old King Bramblemaw)
+- **26 events** with real trade-offs, **16 wax-press card fusions** at
+  apiary rests, **12 ascension tiers** of stacking difficulty
 - **3 acts × 15 floors** of branching map: fights, elites, events, the
   Pollen Market, apiary rests, honey caches
-- Statuses: Sting, Smoke (vulnerable), Drowsy (weak), Frenzy, Guarded;
-  foe intents always shown before they act
+- Statuses: Sting, Smoke, Vulnerable, Drowsy, Weak, Frenzy, Guarded,
+  Thorns, Regen; foe intents always shown before they act
 - Seeded runs (`?seed=`), synthesized WebAudio (buzz, sting, honey chime,
   the queen's drone), zero assets, zero libraries, zero network — every
   figure and card is painted in canvas code

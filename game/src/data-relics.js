@@ -1,49 +1,11 @@
-// data-relics.js — 24 keeper's charms (relics) and the tonic rack.
+// data-relics.js — 66 keeper's charms (relics) and 18 tonics on the rack.
 // Each relic has a glyph drawn in the HUD row and a real effect wired into
 // combat.js / map-run.js by id: combat-start, turn-start, card-played,
-// kill, rest and shop hooks all read from this table.
-
-const R = (id, name, glyph, color, text) => ({ id, name, glyph, color, text });
-
-export const RELIC_SHELF = [
-  R('amber-bead', 'Amber Bead', '◆', '#f2a71b', 'Start each combat with 1 COMB filled.'),
-  R('smoker-bellows', 'Smoker Bellows', '≋', '#bfe8e2', 'Start each combat: apply 2 Smoke to ALL foes.'),
-  R('wax-seal', 'Wax Seal', '⬢', '#f7e3b0', 'Start each combat with 8 Wax.'),
-  R('pollen-pouch', 'Pollen Pouch', '●', '#ffc53d', 'Gain 25% more Pollen from fights.'),
-  R('honey-dipper', 'Honey Dipper', '♆', '#e08a00', 'Honey cards heal 1 HP when played.'),
-  R('queen-cell', 'Queen Cell', '♛', '#ef7d54', 'HONEY RUSH also grants 1 Energy.'),
-  R('drone-whistle', 'Drone Whistle', '♪', '#2a8a8f', 'Draw 1 extra card on turn 1 of each combat.'),
-  R('propolis-boots', 'Propolis Boots', '▲', '#8a5a12', 'Rest sites heal 12 more HP.'),
-  R('glass-jar', 'Glass Jar', '▣', '#bfe8e2', 'Tonics are 30% cheaper in the shop.'),
-  R('sting-proof-gloves', 'Sting-Proof Gloves', '✋', '#fff4dc', 'Take 1 less damage from every hit.'),
-  R('golden-frame', 'Golden Frame', '▦', '#ffc53d', 'Start each combat with 1 Frenzy.'),
-  R('night-lantern', 'Night Lantern', '☾', '#7c5cbf', 'Elites drop an extra card choice.'),
-  R('bee-bread', 'Bee Bread', '▤', '#d9a441', 'Heal 4 HP after every fight.'),
-  R('royal-seal', 'Royal Seal', '♜', '#d64533', 'Bosses take +25% damage from your attacks.'),
-  R('comb-compass', 'Comb Compass', '✦', '#2a8a8f', 'Shop prices are 15% cheaper.'),
-  R('wax-candle', 'Wax Candle', '†', '#ffe3a3', 'At turn start, if COMB is empty, fill 1.'),
-  R('hive-key', 'Hive Key', '⚷', '#f2a71b', 'Open treasure rooms for a free relic.'),
-  R('smoke-veil', 'Smoke Veil', '≈', '#9fb8b5', 'Start each combat with 1 Guarded.'),
-  R('nectar-flask', 'Nectar Flask', '⚗', '#ef7d54', 'Gain a tonic slot (hold 3 tonics).'),
-  R('amber-prism', 'Amber Prism', '◇', '#ffc53d', 'HONEY RUSH draws 2 cards instead of 1.'),
-  R('old-hive-heart', 'Old Hive Heart', '♥', '#d64533', 'Gain 12 Max HP.'),
-  R('waggle-map', 'Waggle Map', '✜', '#7fb069', 'Events always offer their best outcome too.'),
-  R('iron-hive-tool', 'Iron Hive Tool', '⚒', '#c8cfd4', 'Your first attack each combat deals +6.'),
-  R('last-comb-shard', 'Last Comb Shard', '⬣', '#ffe3a3', 'COMB needs only 5 cells to trigger HONEY RUSH.'),
-];
-
-export const RELIC_BY_ID = Object.fromEntries(RELIC_SHELF.map((r) => [r.id, r]));
-
-// Tonics: single-use potions, drunk from the HUD during combat.
-const T = (id, name, color, text, fx) => ({ id, name, color, text, fx });
-
-export const TONIC_RACK = [
-  T('nectar-shot', 'Nectar Shot', '#ffc53d', 'Gain 2 Energy.', { energy: 2 }),
-  T('wax-tonic', 'Wax Tonic', '#f7e3b0', 'Gain 14 Wax.', { block: 14 }),
-  T('sting-vial', 'Sting Vial', '#d64533', 'Deal 16 damage to ALL foes.', { dmg: 16, aoe: 1 }),
-  T('smoke-bomb', 'Smoke Bomb', '#9fb8b5', 'Apply 3 Smoke and 2 Drowsy to ALL foes.', { smoke: 3, drowsy: 2, aoe: 1 }),
-  T('royal-tonic', 'Royal Tonic', '#ef7d54', 'Heal 14 HP and fill 3 COMB.', { heal: 14, comb: 3 }),
-  T('frenzy-draught', 'Frenzy Draught', '#7c5cbf', 'Gain 3 Frenzy. Draw 2.', { frenzy: 3, draw: 2 }),
-];
-
-export const TONIC_BY_ID = Object.fromEntries(TONIC_RACK.map((t) => [t.id, t]));
+const R=(id,name,glyph,color,text)=>({id,name,glyph,color,text});export const RELIC_SHELF=[R('amber-bead','Amber Bead','◆','#f2a71b','Start each combat with 1 COMB filled.'),R('smoker-bellows','Smoker Bellows','≋','#bfe8e2','Start each combat: apply 2 Smoke to ALL foes.'),R('wax-seal','Wax Seal','⬢','#f7e3b0','Start each combat with 8 Wax.'),R('pollen-pouch','Pollen Pouch','●','#ffc53d','Gain 25% more Pollen from fights.'),R('honey-dipper','Honey Dipper','♆','#e08a00','Honey cards heal 1 HP when played.'),R('queen-cell','Queen Cell','♛','#ef7d54','HONEY RUSH also grants 1 Energy.'),R('drone-whistle','Drone Whistle','♪','#2a8a8f','Draw 1 extra card on turn 1 of each combat.'),R('propolis-boots','Propolis Boots','▲','#8a5a12','Rest sites heal 12 more HP.'),R('glass-jar','Glass Jar','▣','#bfe8e2','Tonics are 30% cheaper in the shop.'),R('sting-proof-gloves','Sting-Proof Gloves','✋','#fff4dc','Take 1 less damage from every hit.'),R('golden-frame','Golden Frame','▦','#ffc53d','Start each combat with 1 Frenzy.'),R('night-lantern','Night Lantern','☾','#7c5cbf','Elites drop an extra card choice.'),R('bee-bread','Bee Bread','▤','#d9a441','Heal 4 HP after every fight.'),R('royal-seal','Royal Seal','♜','#d64533','Bosses take +25% damage from your attacks.'),R('comb-compass','Comb Compass','✦','#2a8a8f','Shop prices are 15% cheaper.'),R('wax-candle','Wax Candle','†','#ffe3a3','At turn start, if COMB is empty, fill 1.'),R('hive-key','Hive Key','⚷','#f2a71b','Open treasure rooms for a free relic.'),R('smoke-veil','Smoke Veil','≈','#9fb8b5','Start each combat with 1 Guarded.'),R('nectar-flask','Nectar Flask','⚗','#ef7d54','Gain a tonic slot (hold 3 tonics).'),R('amber-prism','Amber Prism','◇','#ffc53d','HONEY RUSH draws 2 cards instead of 1.'),R('old-hive-heart','Old Hive Heart','♥','#d64533','Gain 12 Max HP.'),R('waggle-map','Waggle Map','✜','#7fb069','Events always offer their best outcome too.'),R('iron-hive-tool','Iron Hive Tool','⚒','#c8cfd4','Your first attack each combat deals +6.'),R('last-comb-shard','Last Comb Shard','⬣','#ffe3a3','COMB needs only 5 cells to trigger HONEY RUSH.'),
+R('thorn-hedge','Thorn Hedge','♣','#7fb069','Start each combat with 3 Thorns.'),R('drowsy-pollen-sack','Drowsy Pollen Sack','❀','#7c5cbf','Start each combat: apply 1 Drowsy to ALL foes.'),R('first-light-nectar','First-Light Nectar','☀','#ffc53d','Gain 1 Energy on turn 1 of each combat.'),R('sting-oil-flask','Sting-Oil Flask','⚱','#d64533','Start each combat: apply 2 Sting to ALL foes.'),R('cracked-amber','Cracked Amber','◈','#e08a00','Start each combat with 2 COMB filled, lose 2 HP (not below 1).'),R('wasp-slayer-charm','Wasp-Slayer Charm','♞','#d64533','Elites and Bosses start combat with 3 Vulnerable.'),R('tonic-bandolier','Tonic Bandolier','◍','#2a8a8f','Start each combat with a random tonic if a slot is free.'),
+R('morning-dew-cup','Morning Dew Cup','❧','#bfe8e2','Heal 1 HP at the start of each turn.'),R('keeper-metronome','Keeper Metronome','♩','#2a8a8f','Every 3rd turn, gain 1 Energy.'),R('twin-wing-fan','Twin-Wing Fan','⧉','#9fb8b5','Draw 1 extra card on even turns.'),R('smoldering-ember','Smoldering Ember','♨','#ef7d54','At the start of every 2nd turn, apply 1 Smoke to ALL foes.'),R('comb-heartbeat','Comb Heartbeat','♡','#f2a71b','At turn start, if COMB is half full or more, gain 4 Wax.'),R('pollen-clock','Pollen Clock','◷','#d9a441','Every 4th turn, fill 2 COMB.'),R('smoke-recycler','Smoke Recycler','⟲','#9fb8b5','At turn start, foes with Smoke take 2 damage.'),
+R('waxwright-stamp','Waxwright Stamp','⬟','#f7e3b0','Whenever you play a Skill, gain 2 Wax.'),R('stinger-whetstone','Stinger Whetstone','◣','#c8cfd4','Your Attack cards deal +1 damage per hit.'),R('pollen-sifter','Pollen Sifter','♧','#d9a441','Every 4th card you play each combat, draw 1.'),R('honeycomb-abacus','Honeycomb Abacus','⊞','#ffc53d','Honey cards fill 1 extra COMB cell.'),R('veil-stitcher','Veil Stitcher','✄','#fff4dc','Whenever you play a Power, gain 6 Wax.'),R('lullaby-chime','Lullaby Chime','♬','#7c5cbf','Cards that apply Drowsy also apply 1 Weak.'),R('combo-ribbon','Combo Ribbon','∞','#ef7d54','Playing 3 cards in one turn grants 1 Energy (once per turn).'),R('exhaust-incense','Exhaust Incense','☄','#bfe8e2','Whenever a card Exhausts, gain 3 Wax.'),
+R('rush-bell','Rush Bell','♫','#f2a71b','When HONEY RUSH triggers, gain 6 Wax.'),R('gilded-stinger','Gilded Stinger','⚜','#ffc53d','HONEY RUSH attacks deal triple damage.'),R('queen-mandate','Queen Mandate','♕','#d64533','When HONEY RUSH triggers, apply 2 Vulnerable to ALL foes.'),R('rush-reservoir','Rush Reservoir','◐','#e08a00','After HONEY RUSH triggers, 1 COMB cell stays filled.'),R('rush-echo','Rush Echo','∿','#ffc53d','HONEY RUSH attacks also apply 3 Sting to foes hit.'),
+R('pollen-ledger','Pollen Ledger','☰','#d9a441','Gain 8 Pollen whenever you kill a foe.'),R('swarm-banner','Swarm Banner','⚑','#ef7d54','Gain 1 Frenzy whenever you kill a foe.'),R('gleaner-hook','Gleaner Hook','⌒','#8a5a12','Fill 2 COMB whenever you kill a foe.'),R('trophy-frame','Trophy Frame','▢','#ffe3a3','Fight rewards offer 1 extra card choice.'),R('blood-honey-vial','Blood Honey Vial','⬥','#d64533','Heal 3 HP whenever you kill a foe.'),R('elite-tax-stamp','Elite Tax Stamp','⚖','#d9a441','Elites and Bosses grant 40 extra Pollen.'),
+R('smiling-mask','Smiling Mask','☺','#7fb069','Removing a card in the shop is free.'),R('dream-forge-pillow','Dream-Forge Pillow','☁','#bfe8e2','Resting also upgrades a random unupgraded card.'),R('tonic-straw','Tonic Straw','♢','#2a8a8f','Whenever you drink a tonic, draw 1 card.'),R('pilgrim-satchel','Pilgrim Satchel','⚘','#8a5a12','Gain 20 extra Pollen whenever an event grants Pollen.'),R('upgrade-coupon','Upgrade Coupon','⌘','#2a8a8f','Upgrading a card at a rest site also heals 10 HP.'),R('tonic-refund-charm','Tonic Refund Charm','¤','#ffc53d','Drinking a tonic grants 10 Pollen.'),
+R('second-wind-jar','Second-Wind Jar','⟳','#d64533','Once per run, survive lethal damage with 1 HP.'),R('regen-wreath','Regen Wreath','❦','#7fb069','Start each combat with 2 Regen.'),R('phoenix-comb','Phoenix Comb','☼','#ef7d54','Once per combat, dropping to 25% HP or less heals 10 HP.'),];export const RELIC_BY_ID=Object.fromEntries(RELIC_SHELF.map((r)=>[r.id,r]));const T=(id,name,color,text,fx)=>({id,name,color,text,fx});export const TONIC_RACK=[T('nectar-shot','Nectar Shot','#ffc53d','Gain 2 Energy.',{energy:2}),T('wax-tonic','Wax Tonic','#f7e3b0','Gain 14 Wax.',{block:14}),T('sting-vial','Sting Vial','#d64533','Deal 16 damage to ALL foes.',{dmg:16,aoe:1}),T('smoke-bomb','Smoke Bomb','#9fb8b5','Apply 3 Smoke and 2 Drowsy to ALL foes.',{smoke:3,drowsy:2,aoe:1}),T('royal-tonic','Royal Tonic','#ef7d54','Heal 14 HP and fill 3 COMB.',{heal:14,comb:3}),T('frenzy-draught','Frenzy Draught','#7c5cbf','Gain 3 Frenzy. Draw 2.',{frenzy:3,draw:2}),T('venom-vial','Venom Vial','#7fb069','Apply 5 Sting to ALL foes.',{sting:5,aoe:1}),T('thorn-tonic','Thorn Tonic','#7fb069','Gain 6 Thorns and 8 Wax.',{thorns:6,block:8}),T('regen-elixir','Regen Elixir','#2a8a8f','Heal 6 HP and gain 4 Regen.',{heal:6,regen:4}),T('wax-solvent','Wax Solvent','#e08a00','Apply 3 Vulnerable to ALL foes.',{vuln:3,aoe:1}),T('bitter-smoke-tonic','Bitter Smoke Tonic','#9fb8b5','Apply 3 Weak and 1 Drowsy to ALL foes.',{weak:3,drowsy:1,aoe:1}),T('golden-pollen-flask','Golden Pollen Flask','#ffc53d','Gain 40 Pollen.',{pollen:40}),T('comb-starter-cordial','Comb-Starter Cordial','#f2a71b','Fill 4 COMB and draw 1.',{comb:4,draw:1}),T('keepers-resolve',"Keeper's Resolve",'#bfe8e2','Gain 3 Guarded and 1 Frenzy.',{guarded:3,frenzy:1}),T('drowsy-draught','Drowsy Draught','#7c5cbf','Apply 3 Drowsy to ALL foes.',{drowsy:3,aoe:1}),T('overdrive-nectar','Overdrive Nectar','#f2a71b','Gain 1 Energy, fill 3 COMB, draw 1.',{energy:1,comb:3,draw:1}),T('queen-jelly','Queen Jelly','#ef7d54','Heal 22 HP.',{heal:22}),T('war-paint','War Paint','#d64533','Gain 2 Frenzy and 4 Thorns.',{frenzy:2,thorns:4}),];export const TONIC_BY_ID=Object.fromEntries(TONIC_RACK.map((t)=>[t.id,t]));

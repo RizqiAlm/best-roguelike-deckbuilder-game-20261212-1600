@@ -1,7 +1,7 @@
 // HONEYVAULT — Keeper of the Last Comb: an original roguelike deckbuilder
 // for make.fun's "Make the best roguelike deckbuilder game" bounty. The game
 // is this directory's game/ folder (plain static files, canvas 2D, ES modules,
-// no library, no assets, no network): 64 cards, 24 relics, 18 foes + 3 bosses,
+// no library, no assets, no network): 184 cards, 66 relics, 45 foes + 9 bosses, 26 events, 16 fusions, 12 ascensions,
 // 3 acts x 15 floors of branching hive map, and the signature COMB meter that
 // arms HONEY RUSH x2. This program copies game/ and screenshots/ to /output
 // and writes /output/dossier.json with the vendored make.fun library.
@@ -41,7 +41,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
-  console.log('HONEYVAULT handed in: 64 cards (+upgrades), 24 relics, 18 foes + 3 bosses, 3 acts x 15 floors, COMB -> HONEY RUSH x2.');
+  console.log('HONEYVAULT handed in: 184 cards (+upgrades), 66 relics, 45 foes + 9 bosses, 26 events, 16 fusions, 18 tonics, 12 ascensions, 3 acts x 15 floors, COMB -> HONEY RUSH x2.');
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
